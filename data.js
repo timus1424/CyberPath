@@ -3,12 +3,14 @@
  * Kept in a standalone module so content can be reviewed, expanded, or swapped for an API in v2.
  */
 
-export const TRACKS = {
+(function () {
+const TRACKS = {
   foundations: {
     id: 'foundations',
     name: 'Foundations Trunk',
     shortName: 'Foundations',
     description: 'Core networking, OS, security principles, and web basics required before branching.',
+    certifications: ['ISC2 Certified in Cybersecurity (CC)', 'CompTIA Security+'],
     color: '#38bdf8'
   },
   blue: {
@@ -16,6 +18,7 @@ export const TRACKS = {
     name: 'Blue Team / SOC',
     shortName: 'Blue Team',
     description: 'Defensive monitoring, log analysis, incident response, and threat hunting.',
+    certifications: ['Blue Team Level 1 (BTL1)', 'CompTIA CySA+'],
     color: '#60a5fa'
   },
   red: {
@@ -23,6 +26,7 @@ export const TRACKS = {
     name: 'Red Team / Pentesting',
     shortName: 'Red Team',
     description: 'Offensive security, enumeration, exploitation, and web/network pentesting.',
+    certifications: ['INE eJPT', 'PortSwigger BSCP'],
     color: '#f87171'
   },
   cloud: {
@@ -30,11 +34,12 @@ export const TRACKS = {
     name: 'Cloud & AppSec',
     shortName: 'Cloud & AppSec',
     description: 'Securing cloud infrastructure, IAM, containers, and application codebases.',
+    certifications: ['AWS Certified Security – Specialty', 'CNCF CKS'],
     color: '#a78bfa'
   }
 };
 
-export const LEARNING_NODES = [
+const LEARNING_NODES = [
   // --- Foundations Trunk (4 nodes) ---
   {
     id: 'f-networking',
@@ -220,7 +225,7 @@ export const LEARNING_NODES = [
   }
 ];
 
-export const THREATS = [
+const THREATS = [
   {
     id: 't-aitm-phish',
     title: 'Adversary-in-the-Middle (AiTM) MFA Bypass Phishing',
@@ -327,7 +332,7 @@ export const THREATS = [
   }
 ];
 
-export const RESOURCES = [
+const RESOURCES = [
   {
     id: 'res-thm',
     title: 'TryHackMe',
@@ -429,7 +434,7 @@ export const RESOURCES = [
   }
 ];
 
-export const ADVISOR_DATA = {
+const ADVISOR_DATA = {
   questions: [
     {
       id: 'q1',
@@ -474,3 +479,12 @@ export const ADVISOR_DATA = {
     }
   ]
 };
+
+window.CYBERPATH_DATA = {
+  TRACKS,
+  LEARNING_NODES,
+  THREATS,
+  RESOURCES,
+  ADVISOR_DATA
+};
+})();

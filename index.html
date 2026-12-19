@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberPath — Cybersecurity Learning &amp; Threat Intelligence Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent Sidebar -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">CP</div>
+        <div>
+          <div class="brand-title">CyberPath</div>
+          <div class="brand-sub">Learning &amp; Threat Intel</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="overview" type="button">
+          <span class="nav-dot"></span>
+          Dashboard Overview
+        </button>
+        <button class="nav-item" data-view="tree" type="button">
+          <span class="nav-dot"></span>
+          Learning Tree
+        </button>
+        <button class="nav-item" data-view="threats" type="button">
+          <span class="nav-dot"></span>
+          Threat Intelligence
+        </button>
+        <button class="nav-item" data-view="resources" type="button">
+          <span class="nav-dot"></span>
+          Resource Library
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="track-card-mini">
+          <span class="mini-label">Active Specialization</span>
+          <strong id="sidebar-active-track">Not Selected</strong>
+        </div>
+        <button id="reset-progress-btn" class="btn-ghost-danger" type="button">
+          Reset Local Progress
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div>
+          <h1 id="view-heading">Dashboard Overview</h1>
+          <p id="view-subheading" class="subheading">
+            Your progress, active track next steps, and priority threats.
+          </p>
+        </div>
+        <div class="topbar-actions">
+          <div class="track-pill" id="topbar-track-pill">
+            Track: <span id="topbar-track-name">Foundations</span>
+          </div>
+          <button
+            id="theme-toggle-btn"
+            class="btn-theme"
+            type="button"
+            aria-label="Toggle light or dark mode"
+            title="Switch Light / Dark mode"
+          >
+            ☀ Light
+          </button>
+          <button id="open-advisor-btn" class="btn-advisor" type="button">
+            ? Track Advisor
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- 1. Dashboard Overview -->
+        <section id="view-overview" class="view active" aria-labelledby="view-heading">
+          <div class="kpi-grid" id="overview-kpis">
+            <!-- Populated by app.js -->
+          </div>
+
+          <div class="overview-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h2>Suggested Next Steps</h2>
+                <button class="btn-link" data-jump="tree" type="button">Open Tree →</button>
+              </div>
+              <div id="overview-next-steps" class="stack-list">
+                <!-- Populated by app.js -->
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2>Priority Threats for Your Track</h2>
+                <button class="btn-link" data-jump="threats" type="button">View All →</button>
+              </div>
+              <div id="overview-priority-threats" class="stack-list">
+                <!-- Populated by app.js -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Learning Tree -->
+        <section id="view-tree" class="view" hidden>
+          <div class="tree-toolbar panel">
+            <div class="toolbar-group">
+              <span class="toolbar-label">Active Track:</span>
+              <div class="track-selector" id="track-selector">
+                <button class="chip active" data-track="blue" type="button">Blue Team / SOC</button>
+                <button class="chip" data-track="red" type="button">Red Team / Pentesting</button>
+                <button class="chip" data-track="cloud" type="button">Cloud &amp; AppSec</button>
+              </div>
+            </div>
+            <div class="tree-legend">
+              <span><i class="dot dot-not-started"></i> Not Started</span>
+              <span><i class="dot dot-in-progress"></i> In Progress</span>
+              <span><i class="dot dot-completed"></i> Completed</span>
+            </div>
+          </div>
+
+          <div class="tree-workspace">
+            <!-- Visual Branching Tree -->
+            <div class="tree-canvas panel" id="tree-canvas">
+              <!-- Populated by app.js -->
+            </div>
+
+            <!-- Node Inspector -->
+            <aside class="node-inspector panel" id="node-inspector" aria-label="Selected learning node details">
+              <!-- Populated by app.js -->
+            </aside>
+          </div>
+        </section>
+
+        <!-- 3 & 4. Threat Intelligence Feed + Analysis (Master-Detail) -->
+        <section id="view-threats" class="view" hidden>
+          <div class="filter-bar panel">
+            <input
+              id="threat-search"
+              class="input"
+              type="search"
+              placeholder="Search threats, systems, or mitigations..."
+              aria-label="Search threats"
+            />
+            <select id="threat-severity-filter" class="select" aria-label="Filter by severity">
+              <option value="all">All Severities</option>
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+            </select>
+            <select id="threat-track-filter" class="select" aria-label="Filter by track">
+              <option value="all">All Tracks</option>
+              <option value="active">My Active Track</option>
+              <option value="blue">Blue Team / SOC</option>
+              <option value="red">Red Team / Pentesting</option>
+              <option value="cloud">Cloud &amp; AppSec</option>
+            </select>
+          </div>
+
+          <div class="threat-split">
+            <div class="threat-feed panel" id="threat-feed" role="listbox" aria-label="Threat intelligence feed">
+              <!-- Populated by app.js -->
+            </div>
+            <article class="threat-analysis panel" id="threat-analysis" aria-label="Threat analysis details">
+              <!-- Populated by app.js -->
+            </article>
+          </div>
+        </section>
+
+        <!-- 5. Resource Library -->
+        <section id="view-resources" class="view" hidden>
+          <div class="filter-bar panel">
+            <input
+              id="resource-search"
+              class="input"
+              type="search"
+              placeholder="Search labs, docs, platforms..."
+              aria-label="Search resources"
+            />
+            <select id="resource-type-filter" class="select" aria-label="Filter by resource type">
+              <option value="all">All Types</option>
+              <option value="Platform">Platform</option>
+              <option value="Lab">Lab</option>
+              <option value="Docs">Docs</option>
+              <option value="Article">Article</option>
+            </select>
+            <select id="resource-difficulty-filter" class="select" aria-label="Filter by difficulty">
+              <option value="all">All Difficulties</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+            </select>
+            <select id="resource-track-filter" class="select" aria-label="Filter by track">
+              <option value="all">All Tracks</option>
+              <option value="active">My Active Track</option>
+              <option value="foundations">Foundations</option>
+              <option value="blue">Blue Team / SOC</option>
+              <option value="red">Red Team / Pentesting</option>
+              <option value="cloud">Cloud &amp; AppSec</option>
+            </select>
+          </div>
+
+          <div class="resource-grid" id="resource-grid">
+            <!-- Populated by app.js -->
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-Over Help / Track Advisor Drawer -->
+  <div id="advisor-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="advisor-drawer" class="drawer" aria-label="Track Advisor and Help" hidden>
+    <div class="drawer-header">
+      <div>
+        <h2>Track Advisor &amp; Help</h2>
+        <p class="subheading">Not sure which branch fits you? Take the quick 3-question check.</p>
+      </div>
+      <button id="close-advisor-btn" class="btn-icon" type="button" aria-label="Close Track Advisor">✕</button>
+    </div>
+
+    <div class="drawer-body" id="advisor-body">
+      <!-- Populated by app.js -->
+    </div>
+
+    <div class="drawer-footer">
+      <span class="advisor-note">
+        v1 Local Track Advisor — structured behind a modular helper for future Gemini API integration.
+      </span>
+    </div>
+  </aside>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
